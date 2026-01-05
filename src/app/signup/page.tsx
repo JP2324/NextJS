@@ -13,6 +13,7 @@ export default function SignupPage() {
     password:"",
     name:""
   })
+
   const [buttonDisabled,setButtonDisabled] = React.useState(false)
 
   const [loading,setLoading] = React.useState(false)
@@ -20,17 +21,18 @@ export default function SignupPage() {
   const onSignup = async()=>{
      try {
       setLoading(true)
-      const response = await axios.post("/api/users/signup",user)
+      const response = await axios.post("/api/users/signup",user);
       console.log("Signup success",response.data);
       router.push("/login")
 
      } catch (error:any) {
-        console.log("Signup error",error.message);
+        console.log("Signup failed",error.message);
         toast.error("Something went wrong")
      }finally{
       setLoading(false)
      }
   }
+
   useEffect(()=>{ // to enable button only when all fields are filled
     if(user.email.length>0 && user.password.length>0 && user.name.length>0){
       setButtonDisabled(false) 
